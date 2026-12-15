@@ -65,13 +65,31 @@ Checked against live pages on 15 December 2026:
 | Hacker News, Lobsters | flagged link heavy and headline-only |
 | nytimes.com | fetch refused with 403, reported as a failed fetch |
 
-Known limits, stated plainly:
+### Where it does badly
 
-- Sites that block non-browser clients (many big newspapers) return 403 or a challenge page. dogear reports the failure; it does not pretend to have the article.
+Measured on 15 December 2026, same run, same code:
+
+| Page | What dogear did | Verdict |
+| --- | --- | --- |
+| nytimes.com | fetch refused, 403 | fails, and says so |
+| washingtonpost.com | no answer inside 15s | fails, and says so |
+| medium.com | fetch refused, 403 | fails, and says so |
+| reddit.com/r/programming | fetch refused, 403 | fails, and says so |
+| arxiv.org PDF | 0 words, `nothing readable was found`, low confidence | out of scope, refuses |
+| developer.apple.com Swift docs | 35 words, low confidence, `text stops mid sentence` | fails on client-rendered docs |
+| astralcodexten.com | 191 words, medium, flagged as headline-only | partial, flagged |
+| news.ycombinator.com item | 68 words, flagged link heavy | partial, flagged |
+| github.com repo page | 641 words, high confidence | works |
+
+The pattern is consistent: static article HTML is fine, bot-blocking newspapers are not reachable at all, and anything rendered by JavaScript comes back empty or partial. Those failures are reported as failures, which is the point of the confidence field, but a reader who expects dogear to save a New York Times article should know it will not.
+
+Other honest limits:
+
 - Paywalled articles yield the public opening only, flagged as a teaser.
-- JavaScript-rendered pages come back as whatever the server sent. If the article only exists after client-side rendering, the extraction will be empty or wrong, and the warnings should say so.
-- PDFs and images are out of scope.
-- Search is exact-token with porter stemming, no fuzzy matching and no synonyms.
+- PDFs, images and video are out of scope.
+- Search is exact-token with porter stemming: no fuzzy matching, no synonyms, no ranking beyond bm25.
+- The static demo on GitHub Pages ranks with a browser-side bm25 stand-in, not the SQLite index itself.
+- No feed reader, no browser extension, no offline export. It is a service and a reader, nothing more.
 
 ## Deploy
 

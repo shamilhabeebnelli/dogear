@@ -22,9 +22,9 @@ PAGE = """<!doctype html>
 SQLite FTS5 bm25 over the same text. The extractor, the storage and the confidence notes are the
 real thing; the ranking numbers you see in the demo are the stand-in's.</p>
 <main>{body}</main>
-<footer class="foot">dogear, a read-later service. Static demo: the text below was extracted by the
-service itself, search here is a browser-side stand-in for its SQLite FTS5 index.
-Copyright, strictly prohibited.</footer>
+<footer class="foot">dogear, a read-later service. This demo was built by the service itself from the
+ten links in <a href="https://github.com/shamilhabeebnelli/dogear/blob/main/scripts/seeds.txt">seeds.txt</a>.
+Free software under the GPL-3.0.</footer>
 <script>window.DOGEAR_STAMP = "{stamp}";</script>
 <script src="app.js?v={stamp}"></script>
 </body></html>
