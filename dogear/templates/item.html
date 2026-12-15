@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} · dogear{% endblock %}
+{% block body %}
+<article class="read">
+  <p class="meta">{{ item.site_name }}{% if item.byline %} · {{ item.byline }}{% endif %}{% if item.published %} · {{ item.published[:10] }}{% endif %} · {{ item.word_count }} words</p>
+  <h1>{{ item.title }}</h1>
+  {% if item.warnings %}
+  <ul class="warn">
+    {% for warning in item.warnings %}<li>{{ warning }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  <div class="text">
+  {% for block in item.text.split('\n\n') %}<p>{{ block }}</p>{% endfor %}
+  </div>
+  <p class="source"><a href="{{ item.url }}" rel="noreferrer">original</a> · extracted with {{ item.method }} · {{ item.confidence }} confidence</p>
+  <form method="post" action="{{ url_for('remove', item_id=item.id) }}"><button class="quiet" type="submit">delete</button></form>
+</article>
+{% endblock %}

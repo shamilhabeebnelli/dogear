@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block body %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<section class="save">
+  <form method="post" action="{{ url_for('save_form') }}">
+    <input type="url" name="url" placeholder="https://paste-a-link-here.example/article" aria-label="link to save" required>
+    <button type="submit">save it</button>
+  </form>
+  <p class="tally">{{ stats.items }} saved · {{ stats.words }} words kept</p>
+</section>
+{% if query %}
+  <h2 class="head">matches for “{{ query }}”</h2>
+  {% if not results %}<p class="empty">Nothing saved mentions that yet.</p>{% endif %}
+  <ul class="list">
+  {% for item, snippet, score in results %}
+    <li class="row">
+      <a class="title" href="{{ url_for('read', item_id=item.id) }}">{{ item.title }}</a>
+      <p class="snip">{{ snippet | replace('[[', '<mark>') | replace(']]', '</mark>') | safe }}</p>
+      <p class="meta">{{ item.site_name }} · {{ item.word_count }} words · saved {{ item.added_on }}</p>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <h2 class="head">recently kept</h2>
+  {% if not items %}<p class="empty">Nothing saved yet. Paste a link above.</p>{% endif %}
+  <ul class="list">
+  {% for item in items %}
+    <li class="row">
+      <a class="title" href="{{ url_for('read', item_id=item.id) }}">{{ item.title }}</a>
+      <p class="snip">{{ item.excerpt }}</p>
+      <p class="meta">{{ item.site_name }} · {{ item.word_count }} words · <span class="conf conf-{{ item.confidence }}">{{ item.confidence }} confidence</span></p>
+    </li>
+  {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}

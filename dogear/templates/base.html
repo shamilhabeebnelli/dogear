@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}dogear{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="{{ url_for('index') }}">dogear</a>
+  <form class="find" method="get" action="{{ url_for('index') }}">
+    <input type="search" name="q" value="{{ query or '' }}" placeholder="search everything you saved" aria-label="search">
+    <button type="submit">find</button>
+  </form>
+</header>
+<main>
+{% block body %}{% endblock %}
+</main>
+<footer class="foot">dogear, a read-later service. Copyright, strictly prohibited.</footer>
+</body>
+</html>

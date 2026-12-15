@@ -1,0 +1,57 @@
+:root {
+  --paper: #f7f3ea;
+  --ink: #1d1a16;
+  --muted: #6f6558;
+  --accent: #b0431f;
+  --line: #e0d7c6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+.bar {
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 18px 28px; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: var(--paper);
+}
+.mark {
+  font: 700 24px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.03em; color: var(--ink); text-decoration: none;
+}
+.find { display: flex; gap: 8px; flex: 1; min-width: 260px; }
+.find input, .save input {
+  flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px;
+  background: #fffdf8; font: 15px/1.4 "Helvetica Neue", Arial, sans-serif;
+}
+button {
+  padding: 10px 16px; border: 0; border-radius: 4px; background: var(--ink); color: var(--paper);
+  font: 600 14px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.02em; cursor: pointer;
+}
+main { max-width: 760px; margin: 0 auto; padding: 32px 24px 80px; }
+.save form { display: flex; gap: 10px; }
+.tally, .meta, .source, .foot { color: var(--muted); font: 13px/1.5 "Helvetica Neue", Arial, sans-serif; }
+.head { font: 700 13px/1 "Helvetica Neue", Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: 36px 0 12px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.row { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.row .title { color: var(--ink); text-decoration: none; font-size: 21px; }
+.row .title:hover { color: var(--accent); }
+.snip { margin: 6px 0 4px; color: #3b342c; }
+mark { background: #ffe9a8; }
+.read h1 { font-size: 34px; line-height: 1.2; margin: 8px 0 18px; }
+.text p { margin: 0 0 18px; }
+.warn { background: #fff3e2; border-left: 3px solid var(--accent); padding: 12px 16px; font: 14px/1.5 "Helvetica Neue", Arial, sans-serif; }
+.quiet { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.error { background: #ffe6e1; padding: 12px 16px; border-radius: 4px; }
+.empty { color: var(--muted); font-style: italic; }
+.conf-high { color: #2f6b3a; }
+.conf-medium { color: #8a6a1c; }
+.conf-low { color: var(--accent); }
+.foot { text-align: center; padding: 28px; border-top: 1px solid var(--line); }
+@media (max-width: 620px) {
+  .bar { padding: 14px 16px; gap: 12px; }
+  main { padding: 20px 16px 60px; }
+  .read h1 { font-size: 26px; }
+}
