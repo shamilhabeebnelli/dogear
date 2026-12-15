@@ -1,0 +1,10 @@
+https://en.wikipedia.org/wiki/Rook_(chess)
+https://en.wikipedia.org/wiki/Commonplace_book
+https://www.sqlite.org/fts5.html
+https://www.sqlite.org/wal.html
+https://docs.python.org/3/library/sqlite3.html
+https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API
+https://simonwillison.net/2024/Dec/1/
+https://danluu.com/cocktail-ideas/
+https://www.theguardian.com/international
+https://www.bbc.com/news
