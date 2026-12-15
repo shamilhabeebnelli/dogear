@@ -75,7 +75,8 @@ function readableLines(text) {
     const words = line.match(/[A-Za-z][A-Za-z'-]+/g) || [];
     return words.length >= 6;
   });
-  return (lines.length ? lines.join(" ") : (text || "").replace(/\s+/g, " ")).replace(/\s+/g, " ");
+  const joined = lines.length ? lines.join(" ") : (text || "").replace(/\s+/g, " ");
+  return joined.replace(/(\s*\|\s*)+/g, " ").replace(/\s+/g, " ").trim();
 }
 
 function snippet(text, words) {
