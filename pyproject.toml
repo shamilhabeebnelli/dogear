@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dogear"
+version = "0.1.0"
+description = "A read-later service with its own article extractor and SQLite FTS5 search"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Shamil Habeeb Nelli", email = "shamilhabeeb5@gmail.com" }]
+dependencies = ["trafilatura>=2.0", "flask>=3.0", "lxml>=5.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+dogear = "dogear.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["dogear*"]
+
+[tool.setuptools.package-data]
+dogear = ["templates/*.html", "static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
