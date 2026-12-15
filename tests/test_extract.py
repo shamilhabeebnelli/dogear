@@ -70,3 +70,13 @@ def test_plain_text_page_is_kept():
 def test_canonical_drops_noise():
     assert canonical("https://www.Example.com/a/b/?x=1#frag") == "https://example.com/a/b?x=1"
     assert site_of("https://www.example.com/a") == "example.com"
+
+
+def test_diagram_rows_and_edit_markers_are_dropped():
+    from dogear.extract import _clean
+
+    raw = "The rook moves in straight lines.\n| | a | b | c | d | e | f | g | h | |\n| 8 | | | | | | | | | 8 |\n[edit]\nIt cannot jump over pieces."
+    cleaned = _clean(raw)
+    assert "a | b | c" not in cleaned
+    assert "[edit]" not in cleaned
+    assert "straight lines" in cleaned and "cannot jump" in cleaned

@@ -65,9 +65,19 @@ def link_density(node) -> float:
     return min(1.0, linked / total)
 
 
+EDIT_MARKERS = {"[edit]", "[citation needed]", "[sic]", "edit"}
+
+
+def _noise(line: str) -> bool:
+    if line.lower() in EDIT_MARKERS:
+        return True
+    pipes = line.count("|")
+    return pipes >= 4 and word_count(line) < 12
+
+
 def _clean(text: str) -> str:
     lines = [re.sub(r"[ \t\u00a0]+", " ", line).strip() for line in (text or "").splitlines()]
-    kept = [line for line in lines if line]
+    kept = [line for line in lines if line and not _noise(line)]
     joined = "\n\n".join(kept)
     return re.sub(r"\n{3,}", "\n\n", joined).strip()
 
