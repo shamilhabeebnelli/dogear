@@ -63,7 +63,7 @@ def export_site(store: Store, out_dir: str, page_title: str = "dogear: saved rea
     listing = "".join(_row(item) for item in items) or '<p class="empty">Nothing saved yet.</p>'
     (target / "index.html").write_text(PAGE.format(
         title=html.escape(page_title),
-        body=('<h2 class="head">recently kept</h2>'
+        body=('<h2 class="head" id="recent-head">recently kept</h2>'
               f'<ul class="list" id="recent">{listing}</ul><div id="results"></div>')), encoding="utf-8")
     (target / "data.json").write_text(json.dumps(_payload(items), ensure_ascii=False), encoding="utf-8")
     source = pathlib.Path(assets) if assets else pathlib.Path(__file__).parent / "static"

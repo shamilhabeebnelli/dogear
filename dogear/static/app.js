@@ -46,8 +46,13 @@ function runSearch(event) {
   const box = document.getElementById("q");
   const words = tokens(box.value).filter((word) => !stop.has(word));
   const target = document.getElementById("results");
+  const recent = document.getElementById("recent");
+  const heading = document.getElementById("recent-head");
   if (!target) return false;
-  if (!words.length) { target.innerHTML = ""; return false; }
+  const searching = words.length > 0;
+  if (recent) recent.style.display = searching ? "none" : "";
+  if (heading) heading.textContent = searching ? "matches" : "recently kept";
+  if (!searching) { target.innerHTML = ""; return false; }
   const hits = library
     .map((entry) => ({ entry, value: score(entry, words) }))
     .filter((hit) => hit.value > 0)
