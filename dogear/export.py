@@ -25,6 +25,7 @@ real thing; the ranking numbers you see in the demo are the stand-in's.</p>
 <footer class="foot">dogear, a read-later service. Static demo: the text below was extracted by the
 service itself, search here is a browser-side stand-in for its SQLite FTS5 index.
 Copyright, strictly prohibited.</footer>
+<script>window.DOGEAR_STAMP = "{stamp}";</script>
 <script src="app.js?v={stamp}"></script>
 </body></html>
 """
@@ -66,6 +67,7 @@ def export_site(store: Store, out_dir: str, page_title: str = "dogear: saved rea
         asset = source / name
         if asset.exists():
             digest.update(asset.read_bytes())
+    digest.update(str(store.stats()["items"]).encode())
     stamp = digest.hexdigest()[:8]
     items = store.recent(200)
     for item in items:

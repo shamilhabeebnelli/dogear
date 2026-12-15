@@ -126,7 +126,8 @@ function runSearch(event) {
 }
 
 function load() {
-  return fetch("data.json")
+  const stamp = (typeof window !== "undefined" && window.DOGEAR_STAMP) || "";
+  return fetch(stamp ? "data.json?v=" + stamp : "data.json")
     .then((response) => response.json())
     .then((rows) => indexRows(rows));
 }
