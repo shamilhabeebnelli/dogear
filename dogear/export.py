@@ -17,6 +17,9 @@ PAGE = """<!doctype html>
 <form class="find" onsubmit="return runSearch(event)">
 <input id="q" type="search" placeholder="search everything saved" aria-label="search">
 <button type="submit">find</button></form></header>
+<p class="standin">Search here runs in the browser as a stand-in for the service, which ranks with
+SQLite FTS5 bm25 over the same text. The extractor, the storage and the confidence notes are the
+real thing; the ranking numbers you see in the demo are the stand-in's.</p>
 <main>{body}</main>
 <footer class="foot">dogear, a read-later service. Static demo: the text below was extracted by the
 service itself, search here is a browser-side stand-in for its SQLite FTS5 index.
