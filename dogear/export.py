@@ -1,6 +1,7 @@
 """Write the library out as a static site, for free static hosting."""
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import pathlib
@@ -11,7 +12,7 @@ from .store import Item, Store
 PAGE = """<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><link rel="stylesheet" href="style.css">
+<title>{title}</title><link rel="stylesheet" href="style.css?v={stamp}">
 </head><body>
 <header class="bar"><a class="mark" href="index.html">dogear</a>
 <form class="find" onsubmit="return runSearch(event)">
@@ -24,7 +25,7 @@ real thing; the ranking numbers you see in the demo are the stand-in's.</p>
 <footer class="foot">dogear, a read-later service. Static demo: the text below was extracted by the
 service itself, search here is a browser-side stand-in for its SQLite FTS5 index.
 Copyright, strictly prohibited.</footer>
-<script src="app.js"></script>
+<script src="app.js?v={stamp}"></script>
 </body></html>
 """
 
@@ -59,17 +60,24 @@ def export_site(store: Store, out_dir: str, page_title: str = "dogear: saved rea
                 assets: Optional[str] = None) -> dict:
     target = pathlib.Path(out_dir)
     target.mkdir(parents=True, exist_ok=True)
+    source = pathlib.Path(assets) if assets else pathlib.Path(__file__).parent / "static"
+    digest = hashlib.sha1()
+    for name in ("style.css", "app.js"):
+        asset = source / name
+        if asset.exists():
+            digest.update(asset.read_bytes())
+    stamp = digest.hexdigest()[:8]
     items = store.recent(200)
     for item in items:
         (target / f"item-{item.id}.html").write_text(
-            PAGE.format(title=html.escape(item.title), body=_reader(item)), encoding="utf-8")
+            PAGE.format(title=html.escape(item.title), body=_reader(item), stamp=stamp), encoding="utf-8")
     listing = "".join(_row(item) for item in items) or '<p class="empty">Nothing saved yet.</p>'
     (target / "index.html").write_text(PAGE.format(
-        title=html.escape(page_title),
+        title=html.escape(page_title), stamp=stamp,
         body=('<h2 class="head" id="recent-head">recently kept</h2>'
               f'<ul class="list" id="recent">{listing}</ul><div id="results"></div>')), encoding="utf-8")
     (target / "data.json").write_text(json.dumps(_payload(items), ensure_ascii=False), encoding="utf-8")
-    source = pathlib.Path(assets) if assets else pathlib.Path(__file__).parent / "static"
+
     for name in ("style.css", "app.js"):
         origin = source / name
         if origin.exists():
