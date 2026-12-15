@@ -70,8 +70,16 @@ function search(words, limit = 20) {
     .slice(0, limit);
 }
 
+function readableLines(text) {
+  const lines = (text || "").split("\n").filter((line) => {
+    const words = line.match(/[A-Za-z][A-Za-z'-]+/g) || [];
+    return words.length >= 6;
+  });
+  return (lines.length ? lines.join(" ") : (text || "").replace(/\s+/g, " ")).replace(/\s+/g, " ");
+}
+
 function snippet(text, words) {
-  const flat = text.replace(/\s+/g, " ");
+  const flat = readableLines(text);
   const low = flat.toLowerCase();
   let at = -1;
   for (const word of words) {

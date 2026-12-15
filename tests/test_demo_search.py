@@ -54,3 +54,15 @@ def test_demo_page_says_search_is_a_stand_in(demo):
     index = (demo / "index.html").read_text()
     assert "stand-in" in index
     assert "data.json" not in index
+
+
+def test_snippet_skips_diagram_rows(demo):
+    if shutil.which("node") is None:
+        pytest.skip("node is not installed here")
+    text = "| 2 | | 1 | | | | | | | | |\nThe rook rules the open file in the endgame, which is where it matters.\n"
+    script = ("const app = require(%r);"
+              "console.log(app.snippet(%s, ['endgame']));") % (str(SCRIPT), json.dumps(text))
+    out = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr
+    assert "|" not in out.stdout
+    assert "open file" in out.stdout
